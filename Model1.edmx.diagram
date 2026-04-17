@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="54c5f859c17548be90cadc5faa0a3247" Name="Diagram1">
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.BillOfMaterials" Width="1.5" PointX="10.5" PointY="22.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.Customer" Width="1.5" PointX="0.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.DefectResolutionStatus" Width="1.5" PointX="8.25" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.Department" Width="1.5" PointX="3.75" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.Employee" Width="1.5" PointX="6" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.EmployeeQualification" Width="1.5" PointX="14.25" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.EmployeeStatus" Width="1.5" PointX="3.75" PointY="3.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.Equipment" Width="1.5" PointX="6" PointY="35.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.EquipmentStatus" Width="1.5" PointX="3.75" PointY="34.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.EquipmentType" Width="1.5" PointX="3.75" PointY="36.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.EquipmentUsageLog" Width="1.5" PointX="13.5" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.Material" Width="1.5" PointX="8.25" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.MaterialType" Width="1.5" PointX="6" PointY="26" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.MeasurementUnit" Width="1.5" PointX="1.5" PointY="24" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.Product" Width="1.5" PointX="0.75" PointY="18.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.ProductCategory" Width="1.5" PointX="1.5" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.ProductionOrder" Width="1.5" PointX="3" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.ProductionOrderStatus" Width="1.5" PointX="0.75" PointY="31.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.ProductionStage" Width="1.5" PointX="8.25" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.ProductionStageStatus" Width="1.5" PointX="6" PointY="19.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.ProductionStageType" Width="1.5" PointX="6" PointY="22" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.ProductStatus" Width="1.5" PointX="1.5" PointY="29.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.PurchaseOrder" Width="1.5" PointX="6" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.PurchaseOrderItem" Width="1.5" PointX="11.25" PointY="12.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.PurchaseOrderStatus" Width="1.5" PointX="3.75" PointY="17" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.PurchaseReceipt" Width="1.5" PointX="11.25" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.PurchaseReceiptItem" Width="1.5" PointX="16.5" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.Qualification" Width="1.5" PointX="9" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.QualityDefect" Width="1.5" PointX="10.5" PointY="16.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.Role" Width="1.5" PointX="0.75" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.StockBalance" Width="1.5" PointX="10.5" PointY="32.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.Supplier" Width="1.5" PointX="3.75" PointY="19.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.TechOperation" Width="1.5" PointX="11.25" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.TechRoute" Width="1.5" PointX="9" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.User" Width="1.5" PointX="0.75" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.UserRole" Width="1.5" PointX="3" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.WageType" Width="1.5" PointX="3.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.Warehouse" Width="1.5" PointX="3.75" PointY="39.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.WarehouseType" Width="1.5" PointX="1.5" PointY="39.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IntegratedProductionLogisticsDBModel.WorkLog" Width="1.5" PointX="13.5" PointY="8.25" IsExpanded="true" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_BillOfMaterials_Material" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_BillOfMaterials_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_ProductionOrder_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_QualityDefect_Status" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_Employee_Department" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_Employee_EmployeeStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_Employee_WageType" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_EmployeeQualification_Employee" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_ProductionStage_Employee" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_QualityDefect_Employee" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_WorkLog_Employee" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_EmployeeQualification_Qualification" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_Equipment_EquipmentStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_Equipment_EquipmentType" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_Equipment_Warehouse" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_EquipmentUsageLog_Equipment" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_ProductionStage_Equipment" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_TechOperation_EquipmentType" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_EquipmentUsageLog_ProductionStage" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_EquipmentUsageLog_TechOperation" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_Material_MaterialType" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_Material_MeasurementUnit" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_PurchaseOrderItem_Material" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_PurchaseReceiptItem_Material" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_QualityDefect_Material" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_StockBalance_Material" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_Product_MeasurementUnit" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_Product_ProductCategory" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_Product_ProductStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_ProductionOrder_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_QualityDefect_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_TechRoute_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_ProductionOrder_Status" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_ProductionOrder_User" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_ProductionStage_ProductionOrder" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_ProductionStage_Status" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_ProductionStage_Type" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_QualityDefect_ProductionStage" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_WorkLog_ProductionStage" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_PurchaseOrder_Status" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_PurchaseOrder_Supplier" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_PurchaseOrder_User" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_PurchaseOrderItem_PurchaseOrder" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_PurchaseReceipt_PurchaseOrder" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_PurchaseReceiptItem_PurchaseOrderItem" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_PurchaseReceipt_User" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_PurchaseReceipt_Warehouse" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_PurchaseReceiptItem_PurchaseReceipt" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_QualityDefect_PurchaseReceiptItem" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_TechOperation_Qualification" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_UserRole_Role" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_StockBalance_Warehouse" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_TechOperation_TechRoute" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_WorkLog_TechOperation" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_UserRole_User" ManuallyRouted="false" />
+        <AssociationConnector Association="IntegratedProductionLogisticsDBModel.FK_Warehouse_WarehouseType" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

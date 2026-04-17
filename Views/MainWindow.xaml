@@ -1,0 +1,633 @@
+<Window x:Class="Logistic.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Интегрированное управление производством и логистикой"
+        Width="1500"
+        Height="900"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <DataTemplate x:Key="StageDisplayTemplate">
+            <TextBlock Text="{Binding ProductionStageType.Name}" />
+        </DataTemplate>
+        <DataTemplate x:Key="ReceiptItemDisplayTemplate">
+            <TextBlock Text="{Binding Material.Name}" />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Padding="10" BorderBrush="#D0D0D0" BorderThickness="1" Margin="0,0,0,10">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Left" FontSize="18" FontWeight="SemiBold" Text="Интегрированное управление производством и логистикой" />
+                <StackPanel DockPanel.Dock="Right" Orientation="Vertical" HorizontalAlignment="Right">
+                    <TextBlock Text="{Binding CurrentUserName, StringFormat=Пользователь: {0}}" HorizontalAlignment="Right" />
+                    <TextBlock Text="{Binding RolesText, StringFormat=Роли: {0}}" HorizontalAlignment="Right" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <TabControl Grid.Row="1">
+            <TabItem Header="Продукция" Visibility="{Binding ShowReferenceTabs, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Grid DataContext="{Binding ProductViewModel}" Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <DataGrid Grid.Column="0" Margin="0,0,10,0" AutoGenerateColumns="False" IsReadOnly="True" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Артикул" Binding="{Binding Article}" Width="110" />
+                            <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn Header="Категория" Binding="{Binding ProductCategory.Name}" Width="150" />
+                            <DataGridTextColumn Header="Ед." Binding="{Binding MeasurementUnit.ShortName}" Width="70" />
+                            <DataGridTextColumn Header="Статус" Binding="{Binding ProductStatus.Name}" Width="150" />
+                            <DataGridTextColumn Header="Цена" Binding="{Binding StandardPrice}" Width="100" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Артикул" />
+                        <TextBox Text="{Binding SelectedItem.Article}" Margin="0,0,0,8" />
+                        <TextBlock Text="Название" />
+                        <TextBox Text="{Binding SelectedItem.Name}" Margin="0,0,0,8" />
+                        <TextBlock Text="Категория" />
+                        <ComboBox ItemsSource="{Binding ProductCategories}" DisplayMemberPath="Name" SelectedValuePath="ProductCategoryId" SelectedValue="{Binding SelectedItem.ProductCategoryId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Единица измерения" />
+                        <ComboBox ItemsSource="{Binding MeasurementUnits}" DisplayMemberPath="Name" SelectedValuePath="MeasurementUnitId" SelectedValue="{Binding SelectedItem.MeasurementUnitId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Статус" />
+                        <ComboBox ItemsSource="{Binding ProductStatuses}" DisplayMemberPath="Name" SelectedValuePath="ProductStatusId" SelectedValue="{Binding SelectedItem.ProductStatusId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Цена" />
+                        <TextBox Text="{Binding SelectedItem.StandardPrice}" Margin="0,0,0,8" />
+                        <TextBlock Text="Срок, дни" />
+                        <TextBox Text="{Binding SelectedItem.LeadTimeDays}" Margin="0,0,0,8" />
+                        <TextBlock Text="Описание" />
+                        <TextBox Text="{Binding SelectedItem.Description}" Height="80" AcceptsReturn="True" TextWrapping="Wrap" Margin="0,0,0,10" />
+                        <WrapPanel>
+                            <Button Content="Новая" Width="90" Margin="0,0,8,0" Command="{Binding NewCommand}" />
+                            <Button Content="Сохранить" Width="90" Margin="0,0,8,0" Command="{Binding SaveCommand}" />
+                            <Button Content="Удалить" Width="90" Margin="0,0,8,0" Command="{Binding DeleteCommand}" />
+                            <Button Content="Обновить" Width="90" Command="{Binding RefreshCommand}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Материалы" Visibility="{Binding ShowReferenceTabs, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Grid DataContext="{Binding MaterialViewModel}" Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <DataGrid Grid.Column="0" Margin="0,0,10,0" AutoGenerateColumns="False" IsReadOnly="True" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Код" Binding="{Binding Code}" Width="100" />
+                            <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn Header="Тип" Binding="{Binding MaterialType.Name}" Width="150" />
+                            <DataGridTextColumn Header="Ед." Binding="{Binding MeasurementUnit.ShortName}" Width="70" />
+                            <DataGridTextColumn Header="Мин. остаток" Binding="{Binding MinimumStockLevel}" Width="110" />
+                            <DataGridCheckBoxColumn Header="Активен" Binding="{Binding IsActive}" Width="70" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Код" />
+                        <TextBox Text="{Binding SelectedItem.Code}" Margin="0,0,0,8" />
+                        <TextBlock Text="Название" />
+                        <TextBox Text="{Binding SelectedItem.Name}" Margin="0,0,0,8" />
+                        <TextBlock Text="Тип материала" />
+                        <ComboBox ItemsSource="{Binding MaterialTypes}" DisplayMemberPath="Name" SelectedValuePath="MaterialTypeId" SelectedValue="{Binding SelectedItem.MaterialTypeId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Единица измерения" />
+                        <ComboBox ItemsSource="{Binding MeasurementUnits}" DisplayMemberPath="Name" SelectedValuePath="MeasurementUnitId" SelectedValue="{Binding SelectedItem.MeasurementUnitId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Минимальный остаток" />
+                        <TextBox Text="{Binding SelectedItem.MinimumStockLevel}" Margin="0,0,0,8" />
+                        <TextBlock Text="Текущая цена" />
+                        <TextBox Text="{Binding SelectedItem.CurrentMarketPrice}" Margin="0,0,0,8" />
+                        <TextBlock Text="Описание" />
+                        <TextBox Text="{Binding SelectedItem.Description}" Height="80" AcceptsReturn="True" TextWrapping="Wrap" Margin="0,0,0,8" />
+                        <CheckBox Content="Активен" IsChecked="{Binding SelectedItem.IsActive}" Margin="0,0,0,10" />
+                        <WrapPanel>
+                            <Button Content="Новая" Width="90" Margin="0,0,8,0" Command="{Binding NewCommand}" />
+                            <Button Content="Сохранить" Width="90" Margin="0,0,8,0" Command="{Binding SaveCommand}" />
+                            <Button Content="Удалить" Width="90" Margin="0,0,8,0" Command="{Binding DeleteCommand}" />
+                            <Button Content="Обновить" Width="90" Command="{Binding RefreshCommand}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Поставщики" Visibility="{Binding ShowReferenceTabs, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Grid DataContext="{Binding SupplierViewModel}" Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <DataGrid Grid.Column="0" Margin="0,0,10,0" AutoGenerateColumns="False" IsReadOnly="True" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ИНН" Binding="{Binding TIN}" Width="120" />
+                            <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn Header="Контакт" Binding="{Binding ContactPerson}" Width="150" />
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="120" />
+                            <DataGridTextColumn Header="Рейтинг" Binding="{Binding ReliabilityRating}" Width="80" />
+                            <DataGridCheckBoxColumn Header="Активен" Binding="{Binding IsActive}" Width="70" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="ИНН" />
+                        <TextBox Text="{Binding SelectedItem.TIN}" Margin="0,0,0,8" />
+                        <TextBlock Text="Название" />
+                        <TextBox Text="{Binding SelectedItem.Name}" Margin="0,0,0,8" />
+                        <TextBlock Text="Контактное лицо" />
+                        <TextBox Text="{Binding SelectedItem.ContactPerson}" Margin="0,0,0,8" />
+                        <TextBlock Text="Телефон" />
+                        <TextBox Text="{Binding SelectedItem.Phone}" Margin="0,0,0,8" />
+                        <TextBlock Text="Email" />
+                        <TextBox Text="{Binding SelectedItem.Email}" Margin="0,0,0,8" />
+                        <TextBlock Text="Адрес" />
+                        <TextBox Text="{Binding SelectedItem.Address}" Margin="0,0,0,8" />
+                        <TextBlock Text="Рейтинг надежности" />
+                        <TextBox Text="{Binding SelectedItem.ReliabilityRating}" Margin="0,0,0,8" />
+                        <TextBlock Text="Условия оплаты" />
+                        <TextBox Text="{Binding SelectedItem.PaymentTerms}" Margin="0,0,0,8" />
+                        <CheckBox Content="Активен" IsChecked="{Binding SelectedItem.IsActive}" Margin="0,0,0,10" />
+                        <WrapPanel>
+                            <Button Content="Новая" Width="90" Margin="0,0,8,0" Command="{Binding NewCommand}" />
+                            <Button Content="Сохранить" Width="90" Margin="0,0,8,0" Command="{Binding SaveCommand}" />
+                            <Button Content="Удалить" Width="90" Margin="0,0,8,0" Command="{Binding DeleteCommand}" />
+                            <Button Content="Обновить" Width="90" Command="{Binding RefreshCommand}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Сотрудники" Visibility="{Binding ShowReferenceTabs, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Grid DataContext="{Binding EmployeeViewModel}" Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <DataGrid Grid.Column="0" Margin="0,0,10,0" AutoGenerateColumns="False" IsReadOnly="True" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Номер" Binding="{Binding EmployeeNumber}" Width="100" />
+                            <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*" />
+                            <DataGridTextColumn Header="Должность" Binding="{Binding PositionTitle}" Width="150" />
+                            <DataGridTextColumn Header="Отдел" Binding="{Binding Department.Name}" Width="120" />
+                            <DataGridTextColumn Header="Статус" Binding="{Binding EmployeeStatus.Name}" Width="120" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Табельный номер" />
+                        <TextBox Text="{Binding SelectedItem.EmployeeNumber}" Margin="0,0,0,8" />
+                        <TextBlock Text="ФИО" />
+                        <TextBox Text="{Binding SelectedItem.FullName}" Margin="0,0,0,8" />
+                        <TextBlock Text="Должность" />
+                        <TextBox Text="{Binding SelectedItem.PositionTitle}" Margin="0,0,0,8" />
+                        <TextBlock Text="Отдел" />
+                        <ComboBox ItemsSource="{Binding Departments}" DisplayMemberPath="Name" SelectedValuePath="DepartmentId" SelectedValue="{Binding SelectedItem.DepartmentId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Тип оплаты" />
+                        <ComboBox ItemsSource="{Binding WageTypes}" DisplayMemberPath="Name" SelectedValuePath="WageTypeId" SelectedValue="{Binding SelectedItem.WageTypeId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Статус" />
+                        <ComboBox ItemsSource="{Binding EmployeeStatuses}" DisplayMemberPath="Name" SelectedValuePath="EmployeeStatusId" SelectedValue="{Binding SelectedItem.EmployeeStatusId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Дата приема" />
+                        <DatePicker SelectedDate="{Binding SelectedItem.HireDate}" Margin="0,0,0,8" />
+                        <TextBlock Text="Телефон" />
+                        <TextBox Text="{Binding SelectedItem.Phone}" Margin="0,0,0,8" />
+                        <WrapPanel>
+                            <Button Content="Новая" Width="90" Margin="0,0,8,0" Command="{Binding NewCommand}" />
+                            <Button Content="Сохранить" Width="90" Margin="0,0,8,0" Command="{Binding SaveCommand}" />
+                            <Button Content="Удалить" Width="90" Margin="0,0,8,0" Command="{Binding DeleteCommand}" />
+                            <Button Content="Обновить" Width="90" Command="{Binding RefreshCommand}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Оборудование" Visibility="{Binding ShowReferenceTabs, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Grid DataContext="{Binding EquipmentViewModel}" Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <DataGrid Grid.Column="0" Margin="0,0,10,0" AutoGenerateColumns="False" IsReadOnly="True" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Инв. номер" Binding="{Binding InventoryNumber}" Width="120" />
+                            <DataGridTextColumn Header="Модель" Binding="{Binding Model}" Width="*" />
+                            <DataGridTextColumn Header="Тип" Binding="{Binding EquipmentType.Name}" Width="150" />
+                            <DataGridTextColumn Header="Статус" Binding="{Binding EquipmentStatus.Name}" Width="120" />
+                            <DataGridTextColumn Header="Склад" Binding="{Binding Warehouse.Name}" Width="120" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Инвентарный номер" />
+                        <TextBox Text="{Binding SelectedItem.InventoryNumber}" Margin="0,0,0,8" />
+                        <TextBlock Text="Модель" />
+                        <TextBox Text="{Binding SelectedItem.Model}" Margin="0,0,0,8" />
+                        <TextBlock Text="Тип оборудования" />
+                        <ComboBox ItemsSource="{Binding EquipmentTypes}" DisplayMemberPath="Name" SelectedValuePath="EquipmentTypeId" SelectedValue="{Binding SelectedItem.EquipmentTypeId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Статус" />
+                        <ComboBox ItemsSource="{Binding EquipmentStatuses}" DisplayMemberPath="Name" SelectedValuePath="EquipmentStatusId" SelectedValue="{Binding SelectedItem.EquipmentStatusId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Склад" />
+                        <ComboBox ItemsSource="{Binding Warehouses}" DisplayMemberPath="Name" SelectedValuePath="WarehouseId" SelectedValue="{Binding SelectedItem.CurrentWarehouseId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Дата ввода" />
+                        <DatePicker SelectedDate="{Binding SelectedItem.CommissionDate}" Margin="0,0,0,8" />
+                        <TextBlock Text="Стоимость часа" />
+                        <TextBox Text="{Binding SelectedItem.HourlyOperatingCost}" Margin="0,0,0,8" />
+                        <TextBlock Text="Характеристики" />
+                        <TextBox Text="{Binding SelectedItem.TechnicalCharacteristics}" Height="80" AcceptsReturn="True" TextWrapping="Wrap" Margin="0,0,0,10" />
+                        <WrapPanel>
+                            <Button Content="Новая" Width="90" Margin="0,0,8,0" Command="{Binding NewCommand}" />
+                            <Button Content="Сохранить" Width="90" Margin="0,0,8,0" Command="{Binding SaveCommand}" />
+                            <Button Content="Удалить" Width="90" Margin="0,0,8,0" Command="{Binding DeleteCommand}" />
+                            <Button Content="Обновить" Width="90" Command="{Binding RefreshCommand}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Склады" Visibility="{Binding ShowReferenceTabs, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Grid DataContext="{Binding WarehouseViewModel}" Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <DataGrid Grid.Column="0" Margin="0,0,10,0" AutoGenerateColumns="False" IsReadOnly="True" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn Header="Тип" Binding="{Binding WarehouseType.Name}" Width="180" />
+                            <DataGridTextColumn Header="Местоположение" Binding="{Binding Location}" Width="180" />
+                            <DataGridCheckBoxColumn Header="Активен" Binding="{Binding IsActive}" Width="70" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Название" />
+                        <TextBox Text="{Binding SelectedItem.Name}" Margin="0,0,0,8" />
+                        <TextBlock Text="Тип склада" />
+                        <ComboBox ItemsSource="{Binding WarehouseTypes}" DisplayMemberPath="Name" SelectedValuePath="WarehouseTypeId" SelectedValue="{Binding SelectedItem.WarehouseTypeId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Местоположение" />
+                        <TextBox Text="{Binding SelectedItem.Location}" Margin="0,0,0,8" />
+                        <CheckBox Content="Активен" IsChecked="{Binding SelectedItem.IsActive}" Margin="0,0,0,10" />
+                        <WrapPanel>
+                            <Button Content="Новая" Width="90" Margin="0,0,8,0" Command="{Binding NewCommand}" />
+                            <Button Content="Сохранить" Width="90" Margin="0,0,8,0" Command="{Binding SaveCommand}" />
+                            <Button Content="Удалить" Width="90" Margin="0,0,8,0" Command="{Binding DeleteCommand}" />
+                            <Button Content="Обновить" Width="90" Command="{Binding RefreshCommand}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Закупки" Visibility="{Binding ShowPurchaseTabs, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel DataContext="{Binding PurchaseViewModel}" Margin="10">
+                        <GroupBox Header="Заказы поставщикам" Margin="0,0,0,10">
+                            <Grid Margin="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <DataGrid Grid.Column="0" Height="220" Margin="0,0,10,0" AutoGenerateColumns="False" IsReadOnly="True" ItemsSource="{Binding Orders}" SelectedItem="{Binding SelectedOrder}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Номер" Binding="{Binding OrderNumber}" Width="120" />
+                                        <DataGridTextColumn Header="Поставщик" Binding="{Binding Supplier.Name}" Width="*" />
+                                        <DataGridTextColumn Header="Дата" Binding="{Binding OrderDate}" Width="110" />
+                                        <DataGridTextColumn Header="Поставка" Binding="{Binding ExpectedDeliveryDate}" Width="110" />
+                                        <DataGridTextColumn Header="Статус" Binding="{Binding PurchaseOrderStatus.Name}" Width="140" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Номер заказа" />
+                                    <TextBox Text="{Binding SelectedOrder.OrderNumber}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Поставщик" />
+                                    <ComboBox ItemsSource="{Binding Suppliers}" DisplayMemberPath="Name" SelectedValuePath="SupplierId" SelectedValue="{Binding SelectedOrder.SupplierId}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Дата заказа" />
+                                    <DatePicker SelectedDate="{Binding SelectedOrder.OrderDate}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Плановая поставка" />
+                                    <DatePicker SelectedDate="{Binding SelectedOrder.ExpectedDeliveryDate}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Статус" />
+                                    <ComboBox ItemsSource="{Binding Statuses}" DisplayMemberPath="Name" SelectedValuePath="PurchaseOrderStatusId" SelectedValue="{Binding SelectedOrder.PurchaseOrderStatusId}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Условия оплаты" />
+                                    <TextBox Text="{Binding SelectedOrder.PaymentTerms}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Примечание" />
+                                    <TextBox Text="{Binding SelectedOrder.Notes}" Height="60" AcceptsReturn="True" TextWrapping="Wrap" Margin="0,0,0,10" />
+                                    <WrapPanel>
+                                        <Button Content="Новый" Width="90" Margin="0,0,8,0" Command="{Binding NewOrderCommand}" />
+                                        <Button Content="Сохранить" Width="90" Margin="0,0,8,0" Command="{Binding SaveOrderCommand}" />
+                                        <Button Content="Удалить" Width="90" Margin="0,0,8,0" Command="{Binding DeleteOrderCommand}" />
+                                        <Button Content="Обновить" Width="90" Command="{Binding RefreshCommand}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox Header="Позиции заказа" Margin="0,0,0,10">
+                            <Grid Margin="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <DataGrid Grid.Column="0" Height="200" Margin="0,0,10,0" AutoGenerateColumns="False" IsReadOnly="True" ItemsSource="{Binding OrderItems}" SelectedItem="{Binding SelectedOrderItem}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Материал" Binding="{Binding Material.Name}" Width="*" />
+                                        <DataGridTextColumn Header="Количество" Binding="{Binding OrderedQuantity}" Width="100" />
+                                        <DataGridTextColumn Header="Цена" Binding="{Binding UnitPrice}" Width="100" />
+                                        <DataGridTextColumn Header="Скидка %" Binding="{Binding LineDiscountPercent}" Width="90" />
+                                        <DataGridTextColumn Header="Поставка" Binding="{Binding ExpectedDeliveryDate}" Width="110" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Материал" />
+                                    <ComboBox ItemsSource="{Binding Materials}" DisplayMemberPath="Name" SelectedValuePath="MaterialId" SelectedValue="{Binding SelectedOrderItem.MaterialId}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Количество" />
+                                    <TextBox Text="{Binding SelectedOrderItem.OrderedQuantity}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Цена" />
+                                    <TextBox Text="{Binding SelectedOrderItem.UnitPrice}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Скидка %" />
+                                    <TextBox Text="{Binding SelectedOrderItem.LineDiscountPercent}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Плановая поставка" />
+                                    <DatePicker SelectedDate="{Binding SelectedOrderItem.ExpectedDeliveryDate}" Margin="0,0,0,10" />
+                                    <WrapPanel>
+                                        <Button Content="Добавить" Width="90" Margin="0,0,8,0" Command="{Binding AddItemCommand}" />
+                                        <Button Content="Убрать" Width="90" Command="{Binding RemoveItemCommand}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox Header="Приемка поставки">
+                            <StackPanel Margin="8">
+                                <WrapPanel Margin="0,0,0,10">
+                                    <TextBlock Text="Склад:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                    <ComboBox Width="220" ItemsSource="{Binding Warehouses}" DisplayMemberPath="Name" SelectedItem="{Binding SelectedReceiptWarehouse}" Margin="0,0,16,0" />
+                                    <TextBlock Text="Дата:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                    <DatePicker SelectedDate="{Binding ReceiptDate}" Margin="0,0,16,0" />
+                                    <Button Content="Подготовить приемку" Width="150" Margin="0,0,8,0" Command="{Binding PrepareReceiptCommand}" />
+                                    <Button Content="Сохранить приемку" Width="150" Command="{Binding SaveReceiptCommand}" />
+                                </WrapPanel>
+                                <TextBlock Text="Примечание к приемке" />
+                                <TextBox Text="{Binding ReceiptNotes}" Height="60" AcceptsReturn="True" TextWrapping="Wrap" Margin="0,0,0,10" />
+                                <DataGrid Height="220" AutoGenerateColumns="False" CanUserAddRows="False" ItemsSource="{Binding ReceiptItems}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Материал" Binding="{Binding MaterialName}" Width="*" IsReadOnly="True" />
+                                        <DataGridTextColumn Header="Заказано" Binding="{Binding OrderedQuantity}" Width="90" IsReadOnly="True" />
+                                        <DataGridTextColumn Header="Уже принято" Binding="{Binding AlreadyReceived}" Width="90" IsReadOnly="True" />
+                                        <DataGridTextColumn Header="Осталось" Binding="{Binding RemainingQuantity}" Width="90" IsReadOnly="True" />
+                                        <DataGridTextColumn Header="Получено" Binding="{Binding ReceiveQuantity}" Width="90" />
+                                        <DataGridTextColumn Header="Принято" Binding="{Binding AcceptedQuantity}" Width="90" />
+                                        <DataGridTextColumn Header="Брак" Binding="{Binding DefectiveQuantity}" Width="80" />
+                                        <DataGridTextColumn Header="Примечание" Binding="{Binding Notes}" Width="150" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Остатки" Visibility="{Binding ShowPurchaseTabs, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Grid DataContext="{Binding PurchaseViewModel}" Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Button Content="Обновить остатки" Width="150" Margin="0,0,0,10" Command="{Binding RefreshStockCommand}" />
+                    <DataGrid Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" ItemsSource="{Binding StockBalances}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Склад" Binding="{Binding Warehouse.Name}" Width="200" />
+                            <DataGridTextColumn Header="Материал" Binding="{Binding Material.Name}" Width="*" />
+                            <DataGridTextColumn Header="Ед." Binding="{Binding Material.MeasurementUnit.ShortName}" Width="70" />
+                            <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="120" />
+                            <DataGridTextColumn Header="Резерв" Binding="{Binding ReservedQuantity}" Width="120" />
+                            <DataGridTextColumn Header="Обновлено" Binding="{Binding LastUpdatedAt}" Width="160" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Производство" Visibility="{Binding ShowProductionTabs, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel DataContext="{Binding ProductionViewModel}" Margin="10">
+                        <GroupBox Header="Производственные заказы" Margin="0,0,0,10">
+                            <Grid Margin="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <DataGrid Grid.Column="0" Height="220" Margin="0,0,10,0" AutoGenerateColumns="False" IsReadOnly="True" ItemsSource="{Binding Orders}" SelectedItem="{Binding SelectedOrder}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Номер" Binding="{Binding OrderNumber}" Width="120" />
+                                        <DataGridTextColumn Header="Клиент" Binding="{Binding Customer.Name}" Width="*" />
+                                        <DataGridTextColumn Header="Продукция" Binding="{Binding Product.Name}" Width="170" />
+                                        <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="70" />
+                                        <DataGridTextColumn Header="Приоритет" Binding="{Binding PriorityLevel}" Width="80" />
+                                        <DataGridTextColumn Header="Статус" Binding="{Binding ProductionOrderStatus.Name}" Width="160" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Номер заказа" />
+                                    <TextBox Text="{Binding SelectedOrder.OrderNumber}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Клиент" />
+                                    <ComboBox ItemsSource="{Binding Customers}" DisplayMemberPath="Name" SelectedValuePath="CustomerId" SelectedValue="{Binding SelectedOrder.CustomerId}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Продукция" />
+                                    <ComboBox ItemsSource="{Binding Products}" DisplayMemberPath="Name" SelectedValuePath="ProductId" SelectedValue="{Binding SelectedOrder.ProductId}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Количество" />
+                                    <TextBox Text="{Binding SelectedOrder.Quantity}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Приоритет" />
+                                    <TextBox Text="{Binding SelectedOrder.PriorityLevel}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Дедлайн" />
+                                    <DatePicker SelectedDate="{Binding SelectedOrder.Deadline}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Статус" />
+                                    <ComboBox ItemsSource="{Binding OrderStatuses}" DisplayMemberPath="Name" SelectedValuePath="ProductionOrderStatusId" SelectedValue="{Binding SelectedOrder.ProductionOrderStatusId}" Margin="0,0,0,8" />
+                                    <WrapPanel>
+                                        <Button Content="Новый" Width="90" Margin="0,0,8,0" Command="{Binding NewOrderCommand}" />
+                                        <Button Content="Сохранить" Width="90" Margin="0,0,8,0" Command="{Binding SaveOrderCommand}" />
+                                        <Button Content="Удалить" Width="90" Margin="0,0,8,0" Command="{Binding DeleteOrderCommand}" />
+                                        <Button Content="Обновить" Width="90" Margin="0,0,8,0" Command="{Binding RefreshCommand}" />
+                                        <Button Content="4 этапа" Width="90" Command="{Binding ResetStagesCommand}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+
+                        <GroupBox Header="Этапы производства">
+                            <Grid Margin="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <DataGrid Grid.Column="0" Height="260" Margin="0,0,10,0" AutoGenerateColumns="False" IsReadOnly="True" ItemsSource="{Binding Stages}" SelectedItem="{Binding SelectedStage}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="№" Binding="{Binding SequenceNumber}" Width="50" />
+                                        <DataGridTextColumn Header="Этап" Binding="{Binding ProductionStageType.Name}" Width="*" />
+                                        <DataGridTextColumn Header="Статус" Binding="{Binding ProductionStageStatus.Name}" Width="150" />
+                                        <DataGridTextColumn Header="Сотрудник" Binding="{Binding Employee.FullName}" Width="150" />
+                                        <DataGridTextColumn Header="Оборудование" Binding="{Binding Equipment.Model}" Width="150" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Этап" />
+                                    <ComboBox ItemsSource="{Binding StageTypes}" DisplayMemberPath="Name" SelectedValuePath="ProductionStageTypeId" SelectedValue="{Binding SelectedStage.ProductionStageTypeId}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Порядковый номер" />
+                                    <TextBox Text="{Binding SelectedStage.SequenceNumber}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Плановый старт" />
+                                    <DatePicker SelectedDate="{Binding SelectedStage.PlannedStart}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Плановый конец" />
+                                    <DatePicker SelectedDate="{Binding SelectedStage.PlannedEnd}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Фактический старт" />
+                                    <DatePicker SelectedDate="{Binding SelectedStage.ActualStart}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Фактический конец" />
+                                    <DatePicker SelectedDate="{Binding SelectedStage.ActualEnd}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Статус этапа" />
+                                    <ComboBox ItemsSource="{Binding StageStatuses}" DisplayMemberPath="Name" SelectedValuePath="ProductionStageStatusId" SelectedValue="{Binding SelectedStage.ProductionStageStatusId}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Ответственный сотрудник" />
+                                    <ComboBox ItemsSource="{Binding Employees}" DisplayMemberPath="FullName" SelectedValuePath="EmployeeId" SelectedValue="{Binding SelectedStage.ResponsibleEmployeeId}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Оборудование" />
+                                    <ComboBox ItemsSource="{Binding EquipmentItems}" DisplayMemberPath="Model" SelectedValuePath="EquipmentId" SelectedValue="{Binding SelectedStage.PlannedEquipmentId}" Margin="0,0,0,8" />
+                                    <TextBlock Text="Примечание" />
+                                    <TextBox Text="{Binding SelectedStage.Notes}" Height="70" AcceptsReturn="True" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Дефекты" Visibility="{Binding ShowQualityTabs, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Grid DataContext="{Binding QualityDefectViewModel}" Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <DataGrid Grid.Column="0" Margin="0,0,10,0" AutoGenerateColumns="False" IsReadOnly="True" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Номер" Binding="{Binding DefectNumber}" Width="130" />
+                            <DataGridTextColumn Header="Дата" Binding="{Binding DefectDate}" Width="110" />
+                            <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="*" />
+                            <DataGridTextColumn Header="Кол-во" Binding="{Binding DefectQuantity}" Width="80" />
+                            <DataGridTextColumn Header="Статус" Binding="{Binding DefectResolutionStatus.Name}" Width="150" />
+                            <DataGridCheckBoxColumn Header="Доработка" Binding="{Binding ReworkRequired}" Width="90" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="Номер дефекта" />
+                            <TextBox Text="{Binding SelectedItem.DefectNumber}" Margin="0,0,0,8" />
+                            <TextBlock Text="Дата" />
+                            <DatePicker SelectedDate="{Binding SelectedItem.DefectDate}" Margin="0,0,0,8" />
+                            <TextBlock Text="Этап производства" />
+                            <ComboBox ItemsSource="{Binding Stages}" ItemTemplate="{StaticResource StageDisplayTemplate}" SelectedValuePath="ProductionStageId" SelectedValue="{Binding SelectedItem.ProductionStageId}" Margin="0,0,0,8" />
+                            <TextBlock Text="Строка приемки" />
+                            <ComboBox ItemsSource="{Binding ReceiptItems}" ItemTemplate="{StaticResource ReceiptItemDisplayTemplate}" SelectedValuePath="PurchaseReceiptItemId" SelectedValue="{Binding SelectedItem.PurchaseReceiptItemId}" Margin="0,0,0,8" />
+                            <TextBlock Text="Материал" />
+                            <ComboBox ItemsSource="{Binding Materials}" DisplayMemberPath="Name" SelectedValuePath="MaterialId" SelectedValue="{Binding SelectedItem.MaterialId}" Margin="0,0,0,8" />
+                            <TextBlock Text="Продукция" />
+                            <ComboBox ItemsSource="{Binding Products}" DisplayMemberPath="Name" SelectedValuePath="ProductId" SelectedValue="{Binding SelectedItem.ProductId}" Margin="0,0,0,8" />
+                            <TextBlock Text="Обнаружил" />
+                            <ComboBox ItemsSource="{Binding Employees}" DisplayMemberPath="FullName" SelectedValuePath="EmployeeId" SelectedValue="{Binding SelectedItem.DetectedByEmployeeId}" Margin="0,0,0,8" />
+                            <TextBlock Text="Количество дефекта" />
+                            <TextBox Text="{Binding SelectedItem.DefectQuantity}" Margin="0,0,0,8" />
+                            <TextBlock Text="Статус решения" />
+                            <ComboBox ItemsSource="{Binding Statuses}" DisplayMemberPath="Name" SelectedValuePath="DefectResolutionStatusId" SelectedValue="{Binding SelectedItem.DefectResolutionStatusId}" Margin="0,0,0,8" />
+                            <TextBlock Text="Описание" />
+                            <TextBox Text="{Binding SelectedItem.Description}" Height="70" AcceptsReturn="True" TextWrapping="Wrap" Margin="0,0,0,8" />
+                            <TextBlock Text="Решение" />
+                            <TextBox Text="{Binding SelectedItem.Decision}" Height="60" AcceptsReturn="True" TextWrapping="Wrap" Margin="0,0,0,8" />
+                            <CheckBox Content="Требуется доработка" IsChecked="{Binding SelectedItem.ReworkRequired}" Margin="0,0,0,8" />
+                            <TextBlock Text="Влияние на стоимость" />
+                            <TextBox Text="{Binding SelectedItem.CostImpact}" Margin="0,0,0,10" />
+                            <WrapPanel>
+                                <Button Content="Новый" Width="90" Margin="0,0,8,0" Command="{Binding NewCommand}" />
+                                <Button Content="Сохранить" Width="90" Margin="0,0,8,0" Command="{Binding SaveCommand}" />
+                                <Button Content="Удалить" Width="90" Margin="0,0,8,0" Command="{Binding DeleteCommand}" />
+                                <Button Content="Обновить" Width="90" Command="{Binding RefreshCommand}" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="WorkLog" Visibility="{Binding ShowLogTabs, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Grid DataContext="{Binding WorkLogViewModel}" Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <DataGrid Grid.Column="0" Margin="0,0,10,0" AutoGenerateColumns="False" IsReadOnly="True" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Этап" Binding="{Binding ProductionStage.ProductionStageType.Name}" Width="*" />
+                            <DataGridTextColumn Header="Сотрудник" Binding="{Binding Employee.FullName}" Width="150" />
+                            <DataGridTextColumn Header="Начало" Binding="{Binding WorkStart}" Width="150" />
+                            <DataGridTextColumn Header="Конец" Binding="{Binding WorkEnd}" Width="150" />
+                            <DataGridTextColumn Header="Часы" Binding="{Binding HoursWorked}" Width="80" />
+                            <DataGridTextColumn Header="Кол-во" Binding="{Binding ProducedQuantity}" Width="80" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Этап" />
+                        <ComboBox ItemsSource="{Binding Stages}" ItemTemplate="{StaticResource StageDisplayTemplate}" SelectedValuePath="ProductionStageId" SelectedValue="{Binding SelectedItem.ProductionStageId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Сотрудник" />
+                        <ComboBox ItemsSource="{Binding Employees}" DisplayMemberPath="FullName" SelectedValuePath="EmployeeId" SelectedValue="{Binding SelectedItem.EmployeeId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Операция" />
+                        <ComboBox ItemsSource="{Binding Operations}" DisplayMemberPath="OperationName" SelectedValuePath="TechOperationId" SelectedValue="{Binding SelectedItem.TechOperationId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Начало работы" />
+                        <DatePicker SelectedDate="{Binding SelectedItem.WorkStart}" Margin="0,0,0,8" />
+                        <TextBlock Text="Окончание работы" />
+                        <DatePicker SelectedDate="{Binding SelectedItem.WorkEnd}" Margin="0,0,0,8" />
+                        <TextBlock Text="Часы" />
+                        <TextBox Text="{Binding SelectedItem.HoursWorked}" Margin="0,0,0,8" />
+                        <TextBlock Text="Выпущено" />
+                        <TextBox Text="{Binding SelectedItem.ProducedQuantity}" Margin="0,0,0,8" />
+                        <TextBlock Text="Примечание" />
+                        <TextBox Text="{Binding SelectedItem.Notes}" Height="70" AcceptsReturn="True" TextWrapping="Wrap" Margin="0,0,0,10" />
+                        <WrapPanel>
+                            <Button Content="Новая" Width="90" Margin="0,0,8,0" Command="{Binding NewCommand}" />
+                            <Button Content="Сохранить" Width="90" Margin="0,0,8,0" Command="{Binding SaveCommand}" />
+                            <Button Content="Удалить" Width="90" Margin="0,0,8,0" Command="{Binding DeleteCommand}" />
+                            <Button Content="Обновить" Width="90" Command="{Binding RefreshCommand}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="EquipmentUsageLog" Visibility="{Binding ShowLogTabs, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Grid DataContext="{Binding EquipmentUsageLogViewModel}" Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <DataGrid Grid.Column="0" Margin="0,0,10,0" AutoGenerateColumns="False" IsReadOnly="True" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Этап" Binding="{Binding ProductionStage.ProductionStageType.Name}" Width="*" />
+                            <DataGridTextColumn Header="Оборудование" Binding="{Binding Equipment.Model}" Width="150" />
+                            <DataGridTextColumn Header="Начало" Binding="{Binding UsageStart}" Width="150" />
+                            <DataGridTextColumn Header="Конец" Binding="{Binding UsageEnd}" Width="150" />
+                            <DataGridTextColumn Header="Часы" Binding="{Binding HoursUsed}" Width="80" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Этап" />
+                        <ComboBox ItemsSource="{Binding Stages}" ItemTemplate="{StaticResource StageDisplayTemplate}" SelectedValuePath="ProductionStageId" SelectedValue="{Binding SelectedItem.ProductionStageId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Оборудование" />
+                        <ComboBox ItemsSource="{Binding Equipments}" DisplayMemberPath="Model" SelectedValuePath="EquipmentId" SelectedValue="{Binding SelectedItem.EquipmentId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Операция" />
+                        <ComboBox ItemsSource="{Binding Operations}" DisplayMemberPath="OperationName" SelectedValuePath="TechOperationId" SelectedValue="{Binding SelectedItem.TechOperationId}" Margin="0,0,0,8" />
+                        <TextBlock Text="Начало использования" />
+                        <DatePicker SelectedDate="{Binding SelectedItem.UsageStart}" Margin="0,0,0,8" />
+                        <TextBlock Text="Окончание использования" />
+                        <DatePicker SelectedDate="{Binding SelectedItem.UsageEnd}" Margin="0,0,0,8" />
+                        <TextBlock Text="Часы" />
+                        <TextBox Text="{Binding SelectedItem.HoursUsed}" Margin="0,0,0,8" />
+                        <TextBlock Text="Примечание" />
+                        <TextBox Text="{Binding SelectedItem.Notes}" Height="70" AcceptsReturn="True" TextWrapping="Wrap" Margin="0,0,0,10" />
+                        <WrapPanel>
+                            <Button Content="Новая" Width="90" Margin="0,0,8,0" Command="{Binding NewCommand}" />
+                            <Button Content="Сохранить" Width="90" Margin="0,0,8,0" Command="{Binding SaveCommand}" />
+                            <Button Content="Удалить" Width="90" Margin="0,0,8,0" Command="{Binding DeleteCommand}" />
+                            <Button Content="Обновить" Width="90" Command="{Binding RefreshCommand}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
